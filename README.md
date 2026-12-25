@@ -1,218 +1,112 @@
-# Nykaa Customer Acquisition and Retention Analysis
-
 <p align="center">
   <img src="Images/nykaa-banner.png" alt="Nykaa Customer Analytics Banner" width="100%">
 </p>
 
-<p align="center">
-  **Power BI | Customer Analytics | Business Intelligence | Hypothesis-Driven Analysis**
-</p>
+# Nykaa Customer Acquisition and Retention Analysis
 
-## 1. Project Overview
+**Power BI · Power Query · DAX · Data Modeling · Hypothesis-Driven Analysis**
 
-Customer acquisition is important, but retaining existing customers is equally essential for sustainable business growth.
+A Power BI project that examines which customers come back to buy again, based on their acquisition channel, welcome offer and product category.
 
-This project analyzes Nykaa customer, order, product, and marketing-channel data to understand purchasing behavior and identify factors associated with repeat purchases.
+## Key Findings
 
-The analysis investigates three business hypotheses related to influencer marketing, welcome offers, and product categories. The findings are presented through an interactive Power BI dashboard to support data-driven marketing and customer retention decisions.
+| # | Hypothesis | Result | Evidence (repeat customer rate) |
+|---|---|---|---|
+| H1 | Influencer-acquired customers return less often than others | **Partially supported** | Influencer 30.6%, below Referral (39.9%) and Organic (35.0%), above Google Ads (21.0%) |
+| H2 | The 40% welcome offer attracts one-time buyers | **Supported** | 40% off: 15.5%, 20% off: 33.6%, No offer: 45.6% |
+| H3 | Skincare buyers return more often than makeup buyers | **Supported** | Skincare 55.6%, Makeup 30.4% |
 
-## 2. Business Problems
+## Dataset
 
-The project investigates three hypotheses raised by business stakeholders:
+Analysis period: **June 1 – October 31, 2026**
 
-| Hypothesis | Business Problem |
-|---|---|
-| H1 – Acquisition Channel | Do customers acquired through influencer marketing return less often than customers from other channels? |
-| H2 – Welcome Offer | Does the 40% welcome offer attract customers who make only one purchase? |
-| H3 – Product Category | Do skincare buyers return more often than makeup buyers? |
-
-## 3. Dataset Overview
-
-Four datasets were used for the analysis.
-
-| Dataset | Records | Description |
+| File | Records | Description |
 |---|---:|---|
-| Customers.csv | 2,000 | Customer details, acquisition channels, city tiers, age groups, and welcome offers |
-| Orders.csv | 3,028 | Order transactions, customer IDs, product IDs, quantities, discounts, and order types |
-| Products.csv | 29 | Product names, brands, categories, and MRP |
-| Channels.csv | 4 | Marketing channels, channel types, campaign details, and marketing spend |
+| `Customers.csv` | 2,000 | Customer details, acquisition channel, city tier, age group, welcome offer |
+| `Orders.csv` | 3,028 | Customer and product IDs, quantity, discount, order type |
+| `Products.csv` | 29 | Product name, brand, category, MRP |
+| `Channels.csv` | 4 | Channel type, campaign details, marketing spend |
 
-**Analysis period:** June 1 – October 31, 2026.
+## Approach
 
-## 4. ETL – Data Preparation
+1. **ETL:** Imported the four CSV files and checked column structure, data types and completeness in Power Query.
+2. **Data modeling:** Connected the tables using customer and product IDs.
+3. **EDA:** Explored customer distribution, order frequency, category purchases and acquisition cost.
+4. **DAX:** Built KPI and business metric calculations.
+5. **Dashboard:** Visualized the results in an interactive Power BI report.
 
-The datasets were imported into Power BI and prepared for analysis.
+## Hypothesis Analysis
 
-- **Extract:** Imported customer, order, product, and channel CSV files.
-- **Transform:** Reviewed column structures, data types, and data completeness using Power Query.
-- **Prepare:** Examined customer IDs and product IDs to connect related datasets.
-- **Model:** Established relationships between relevant tables for combined analysis.
-- **Analyze:** Prepared the data for customer acquisition, order behavior, and retention analysis.
+### H1: Acquisition Channel
 
-## 5. Exploratory Data Analysis (EDA)
+![Repeat customer rate by acquisition channel](Images/repeat_rate_by_channel.png)
 
-The analysis focused on understanding customer and purchasing patterns.
+Influencer marketing does not have the weakest retention. Google Ads does.
 
-- Examined customer distribution across acquisition channels.
-- Analyzed order frequency and repeat purchasing behavior.
-- Compared retention across different welcome-offer groups.
-- Investigated purchasing patterns across product categories.
-- Evaluated marketing acquisition costs across channels.
-- Compared customer behavior using relevant business dimensions.
+### H2: Welcome Offer
 
-## 6. Hypothesis Testing and Key Findings
+![Repeat customer rate by welcome offer](Images/repeat_rate_by_welcome_offer.png)
 
-### H1 – Influencer Acquisition and Customer Retention
+Customers who received 40% off had the lowest repeat rate of the three groups.
 
-**Business Hypothesis:** Customers acquired through influencer marketing return less often than customers from other acquisition channels.
+### H3: Product Category
 
-**Analysis:** Compared repeat customer rates across acquisition channels.
+![Repeat customer rate by product category](Images/repeat_rate_by_category.png)
 
-![Repeat Customer Rate by Acquisition Channel](Images/repeat_rate_by_channel.png)
+Skincare buyers had a higher repeat rate than makeup buyers. Customers who bought from both categories may be counted in both groups.
 
-| Acquisition Channel | Repeat Customer Rate |
-|---|---:|
-| Google Ads | 21.0% |
-| Instagram Influencer | 30.6% |
-| Organic | 35.0% |
-| Referral | 39.9% |
+## Dashboard
 
-**Finding:** Partially supported. Influencer customers have a lower repeat rate than Organic and Referral customers, but a higher rate than Google Ads customers.
+**KPIs:** Sales, New Customers, Repeat Customers, Repeat Rate, Customer Acquisition Cost (CAC)
 
-### H2 – Impact of the 40% Welcome Offer
+**Visuals:**
+- Repeat rate by acquisition channel and welcome offer
+- Orders by product category and order type
+- CAC by acquisition channel
 
-**Business Hypothesis:** The 40% welcome offer attracts deal-seeking customers who are less likely to purchase again.
+**Filters:** City Tier, Brand, Order Date
 
-**Analysis:** Compared repeat customer rates across welcome-offer groups.
+<!-- Add a dashboard screenshot here: ![Dashboard](Images/dashboard.png) -->
 
-![Repeat Customer Rate by Welcome Offer](Images/repeat_rate_by_welcome_offer.png)
+## Recommendations
 
-| Welcome Offer | Repeat Customer Rate |
-|---|---:|
-| 40% Off | 15.5% |
-| 20% Off | 33.6% |
-| No Offer | 45.6% |
+- Judge marketing channels on both CAC and repeat rate.
+- Test a smaller welcome offer against the 40% offer and compare repeat rates.
+- Try replenishment reminders or bundles to improve makeup retention.
+- Study skincare reorder patterns to find more repeat-sale opportunities.
 
-**Finding:** Supported. Customers receiving the 40% welcome offer have the lowest repeat customer rate among the three groups.
+## Limitations
 
-### H3 – Skincare vs Makeup Customer Retention
+- The results show associations, not proof of cause.
+- Customers acquired late in the period had less time to place a second order.
+- Differences between groups were compared descriptively, without statistical significance tests.
 
-**Business Hypothesis:** Skincare buyers return more often than makeup buyers.
-
-**Analysis:** Compared repeat customer rates among customers purchasing products from each category.
-
-![Repeat Customer Rate by Product Category](Images/repeat_rate_by_category.png)
-
-| Product Category | Repeat Customer Rate |
-|---|---:|
-| Skincare | 55.6% |
-| Makeup | 30.4% |
-
-**Finding:** Supported. Skincare customers show a higher repeat customer rate than makeup customers.
-
-*Note: Customers purchasing products from multiple categories may be included in more than one category group.*
-
-## 7. Power BI Dashboard
-
-Developed an interactive Power BI report to monitor customer acquisition, purchasing behavior, and retention patterns.
-
-### Key Performance Indicators
-
-- Sales
-- New Customers
-- Repeat Customers
-- Repeat Rate
-- Customer Acquisition Cost (CAC)
-
-### Dashboard Analysis
-
-- Repeat customer rate by acquisition channel.
-- Repeat customer rate by welcome offer.
-- Order distribution by product category and order type.
-- Customer acquisition cost by acquisition channel.
-
-### Interactive Filters
-
-- City Tier
-- Brand
-- Order Date
-
-## 8. Key Business Insights
-
-- Referral and Organic acquisition channels demonstrate stronger repeat customer rates than Instagram Influencer and Google Ads.
-- Customers receiving the 40% welcome offer show a considerably lower repeat customer rate.
-- Skincare customers demonstrate stronger repeat purchasing behavior than makeup customers.
-- Marketing performance should be evaluated using customer retention alongside acquisition cost.
-- Promotional campaigns should be assessed based on long-term customer value, not only initial purchases.
-
-## 9. Business Recommendations
-
-- Evaluate marketing channels based on both acquisition cost and repeat purchasing behavior.
-- Review the long-term effectiveness of high-discount welcome offers.
-- Explore customer engagement strategies to improve makeup customer retention.
-- Study skincare purchasing patterns to identify opportunities for repeat sales.
-- Monitor customer retention metrics to improve marketing decisions.
-
-## 10. Tools and Technologies
-
-| Technology | Application |
-|---|---|
-| Power BI | Interactive dashboard development |
-| Power Query | Data preparation and transformation |
-| DAX | KPI and business metric calculations |
-| Data Modeling | Relationships between datasets |
-| CSV | Source datasets |
-
-## 11. Project Workflow
-
-**Data Collection → ETL → Data Modeling → EDA → DAX Analysis → Dashboard Development → Business Insights**
-
-## 12. Repository Structure
+## Repository Structure
 
 ```text
 Nykaa-Customer-Acquisition-Retention-Analysis/
-│
 ├── Dataset/
 │   ├── Channels.csv
 │   ├── Customers.csv
 │   ├── Orders.csv
 │   └── Products.csv
-│
 ├── PowerBI/
 │   └── Nykaa project dashboard.pbix
-│
 ├── Images/
 │   ├── nykaa-banner.png
 │   ├── repeat_rate_by_channel.png
 │   ├── repeat_rate_by_welcome_offer.png
 │   └── repeat_rate_by_category.png
-│
 └── README.md
 ```
 
-## 13. Skills Demonstrated
+## How to Use
 
-- Business problem identification
-- Hypothesis-driven analysis
-- Exploratory Data Analysis (EDA)
-- Data preparation and transformation
-- Power Query
-- Data modeling
-- DAX calculations
-- KPI development
-- Customer acquisition analysis
-- Customer retention analysis
-- Interactive dashboard development
-- Business insight generation
+1. Download or clone this repository.
+2. Open `PowerBI/Nykaa project dashboard.pbix` in Power BI Desktop.
+3. If the data does not refresh, update the CSV file paths under **Transform data → Data source settings**.
 
-## 14. Project Outcome
+## Author
 
-Evaluated three business hypotheses using customer and order data and developed an interactive Power BI dashboard to understand customer acquisition, promotional offers, and repeat purchasing behavior.
-
-The analysis identified differences in customer retention across marketing channels, welcome offers, and product categories, providing insights to support better marketing and customer retention strategies.
-
----
-
-<p align="center">
-  **Thank you for exploring this project!**
-</p>
+**Jatavath Sandeep**
+[GitHub](https://github.com/jatavathsandeep2-sys) ·
